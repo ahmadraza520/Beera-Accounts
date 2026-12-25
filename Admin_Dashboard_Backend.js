@@ -132,6 +132,102 @@ function fetchBranchData(branchKey) {
   }
 }
 
+// ========== ADMIN DETAIL ENDPOINTS ==========
+// Get all detailed data for all branches (for admin review)
+function getAdminAllBranchesDetail(token) {
+  const validation = validateSessionToken(token);
+  if (!validation.valid) {
+    return { error: 'Unauthorized', reason: validation.reason };
+  }
+
+  const allData = {};
+  for (const branchKey in BRANCH_CONFIG) {
+    allData[branchKey] = fetchBranchData(branchKey);
+  }
+  return { success: true, data: allData };
+}
+
+// Get specific sheet data from a branch (for detailed review)
+function getAdminSheetDetail(token, branchKey, sheetName) {
+  const validation = validateSessionToken(token);
+  if (!validation.valid) {
+    return { error: 'Unauthorized', reason: validation.reason };
+  }
+
+  const branch = BRANCH_CONFIG[branchKey];
+  if (!branch) {
+    return { error: 'Branch not found' };
+  }
+
+  try {
+    const spreadsheet = SpreadsheetApp.openById(branch.sheetId);
+    const sheetData = fetchSheetData(spreadsheet, sheetName);
+
+    return {
+      success: true,
+      branchKey: branchKey,
+      branchName: branch.name,
+      sheetName: sheetName,
+      data: sheetData,
+      recordCount: sheetData.length
+    };
+  } catch (e) {
+    return { error: 'Failed to fetch sheet data: ' + e.toString() };
+  }
+}
+
+// Get expenses from all branches (admin expense review)
+function getAdminAllExpenses(token) {
+  const validation = validateSessionToken(token);
+  if (!validation.valid) {
+    return { error: 'Unauthorized', reason: validation.reason };
+  }
+
+  const allExpenses = {};
+  for (const branchKey in BRANCH_CONFIG) {
+    const branch = BRANCH_CONFIG[branchKey];
+    try {
+      const spreadsheet = SpreadsheetApp.openById(branch.sheetId);
+      allExpenses[branchKey] = {
+        branchName: branch.name,
+        dailyExpenses: fetchSheetData(spreadsheet, 'DailyExpenses'),
+        monthlyBills: fetchSheetData(spreadsheet, 'MonthlyBills')
+      };
+    } catch (e) {
+      allExpenses[branchKey] = { error: e.toString() };
+    }
+  }
+  return { success: true, data: allExpenses };
+}
+
+// Get student details from all branches (consultancy + testing)
+function getAdminAllStudents(token) {
+  const validation = validateSessionToken(token);
+  if (!validation.valid) {
+    return { error: 'Unauthorized', reason: validation.reason };
+  }
+
+  const allStudents = {};
+  for (const branchKey in BRANCH_CONFIG) {
+    const branch = BRANCH_CONFIG[branchKey];
+    try {
+      const spreadsheet = SpreadsheetApp.openById(branch.sheetId);
+      const studentsData = fetchSheetData(spreadsheet, 'Students');
+      const paymentsData = fetchSheetData(spreadsheet, 'StudentPayments');
+
+      allStudents[branchKey] = {
+        branchName: branch.name,
+        students: studentsData,
+        payments: paymentsData,
+        totalStudents: studentsData.length
+      };
+    } catch (e) {
+      allStudents[branchKey] = { error: e.toString() };
+    }
+  }
+  return { success: true, data: allStudents };
+}
+
 function fetchSheetData(spreadsheet, sheetName) {
   try {
     const sheet = spreadsheet.getSheetByName(sheetName);
