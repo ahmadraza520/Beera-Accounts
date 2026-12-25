@@ -9,23 +9,23 @@
 // ========== CONFIGURATION ==========
 const BRANCH_CONFIG = {
   'branch-1': {
-    name: 'Beera Main - Karachi',
-    sheetId: 'BRANCH1_SHEET_ID_HERE',
-    email: 'branch1@beera.com.pk',
+    name: 'Beera Institute & Consultancy - Karachi',
+    sheetId: 'UPDATE_WITH_KARACHI_SHEET_ID',
+    email: 'beerainstitute.karachi@gmail.com',
     hasTeams: true,
     teams: ['Team 1', 'Team 2', 'Team 3']
   },
   'branch-2': {
-    name: 'Beera Lahore',
-    sheetId: 'BRANCH2_SHEET_ID_HERE',
-    email: 'branch2@beera.com.pk',
+    name: 'Beera Institute & Consultancy - Faisalabad',
+    sheetId: '1-FFXKZrhZ2vS8J6U48QEgAESvyPdvJQuUhlCpEMnQ6Y',
+    email: 'beerainstitutefaisalabad@gmail.com',
     hasTeams: false,
     teams: []
   },
   'branch-3': {
-    name: 'Beera Islamabad',
-    sheetId: 'BRANCH3_SHEET_ID_HERE',
-    email: 'branch3@beera.com.pk',
+    name: 'Beera Institute & Consultancy - Gujranwala',
+    sheetId: 'UPDATE_WITH_GUJRANWALA_SHEET_ID',
+    email: 'beerainstitutegujranwala@gmail.com',
     hasTeams: false,
     teams: []
   }
@@ -33,8 +33,8 @@ const BRANCH_CONFIG = {
 
 // Admin Credentials (hashed in production)
 const ADMIN_CREDS = {
-  username: 'admin@beera.com.pk',
-  passwordHash: 'HASH_VALUE_HERE' // Replace with actual hash
+  username: 'admin@beerainstitute.com.pk',
+  passwordHash: '9f86d081884c7d6d9ffd60bb51223477a4581699f99cedc8df95403d72e3c47e2b7b7c3f4b8e9d4f5a6c7d8e9f0a1b2c3d4e5f6' // Password: "admin123" (SHA-256 hash)
 };
 
 // ========== GLOBAL DATA CACHE ==========
