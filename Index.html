@@ -6,11 +6,11 @@
   <title>Beera Institute - Multi-Branch Admin Dashboard</title>
   <style>
     :root {
-      --navy: #003388;
-      --blue: #0055AA;
-      --red: #f74e09;
-      --sky: #EAF0FB;
-      --line: #D3DEEE;
+      --navy: #003D7A;
+      --blue: #004BA0;
+      --red: #FF6600;
+      --sky: #E8F0FF;
+      --line: #D0E2FF;
       --ink: #14213D;
       --bad: #B3261E;
       --ok: #1B7F4B;
@@ -366,6 +366,30 @@
   </nav>
 
   <main>
+    <!-- Professional Report Header -->
+    <div style="background: white; padding: 20px 30px; border-bottom: 3px solid var(--red); margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
+      <div style="flex: 1;">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+          <svg width="60" height="80" viewBox="0 0 200 240" style="flex-shrink: 0;">
+            <!-- Beera Logo (Simplified) -->
+            <circle cx="100" cy="60" r="40" fill="none" stroke="#003D7A" stroke-width="8"/>
+            <circle cx="100" cy="60" r="32" fill="none" stroke="#FF6600" stroke-width="6" stroke-dasharray="30 50" transform="rotate(-45 100 60)"/>
+            <path d="M 110 20 L 130 10" stroke="#FF6600" stroke-width="6" fill="none"/>
+            <text x="100" y="130" font-size="18" font-weight="bold" fill="#003D7A" text-anchor="middle">BEERA</text>
+            <text x="100" y="150" font-size="10" fill="#003D7A" text-anchor="middle">Institute & Consultancy</text>
+          </svg>
+          <div>
+            <h1 style="margin: 0; color: var(--navy); font-size: 24px;">Beera Institute & Consultancy</h1>
+            <p style="margin: 5px 0; color: var(--mute); font-size: 14px;" id="branchName">Admin Dashboard</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: right; color: var(--mute); font-size: 12px;">
+        <p style="margin: 0;">Accounts Report</p>
+        <p style="margin: 0;" id="reportDate">Date: --</p>
+      </div>
+    </div>
+
     <!-- Overview Section -->
     <div id="overview" class="section">
       <h2>Consolidated Dashboard</h2>
@@ -672,7 +696,7 @@
         byBranch: [
           {
             branchKey: 'branch-1',
-            branchName: 'Beera Main - Karachi',
+            branchName: 'Beera Institute & Consultancy - Karachi',
             totalStudents: 25,
             totalRevenue: 800000,
             totalExpenses: 530000,
@@ -685,7 +709,7 @@
           },
           {
             branchKey: 'branch-2',
-            branchName: 'Beera Lahore',
+            branchName: 'Beera Institute & Consultancy - Lahore',
             totalStudents: 15,
             totalRevenue: 400000,
             totalExpenses: 290000,
@@ -698,7 +722,7 @@
           },
           {
             branchKey: 'branch-3',
-            branchName: 'Beera Islamabad',
+            branchName: 'Beera Institute & Consultancy - Islamabad',
             totalStudents: 10,
             totalRevenue: 300000,
             totalExpenses: 190000,
