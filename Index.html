@@ -677,7 +677,10 @@
   </main>
 
   <script>
-    // ===== MOCK DATA =====
+    // ===== BACKEND API CONFIGURATION =====
+    const API_BASE_URL = 'https://script.google.com/macros/d/YOUR_DEPLOYMENT_ID/usercontent';
+
+    // ===== MOCK DATA (FALLBACK) =====
     const MOCK_DATA = {
       success: true,
       data: {
@@ -689,7 +692,7 @@
         byBranch: [
           {
             branchKey: 'branch-1',
-            branchName: 'Beera Institute & Consultancy - Karachi',
+            branchName: 'Beera Institute & Consultancy - Rawalpindi',
             totalStudents: 25,
             totalRevenue: 800000,
             totalExpenses: 530000,
@@ -702,7 +705,7 @@
           },
           {
             branchKey: 'branch-2',
-            branchName: 'Beera Institute & Consultancy - Lahore',
+            branchName: 'Beera Institute & Consultancy - Faisalabad',
             totalStudents: 15,
             totalRevenue: 400000,
             totalExpenses: 290000,
@@ -715,7 +718,7 @@
           },
           {
             branchKey: 'branch-3',
-            branchName: 'Beera Institute & Consultancy - Islamabad',
+            branchName: 'Beera Institute & Consultancy - Gujranwala',
             totalStudents: 10,
             totalRevenue: 300000,
             totalExpenses: 190000,
@@ -732,9 +735,37 @@
 
     // ===== INITIALIZATION =====
     function init() {
-      // Auto-login with mock data for testing
-      sessionStorage.setItem('adminToken', 'mock-token-' + Date.now());
+      // Check if already logged in
+      let token = sessionStorage.getItem('adminToken');
+      if (!token) {
+        // Use mock token for testing (replace with real login)
+        token = 'demo-token-' + Date.now();
+        sessionStorage.setItem('adminToken', token);
+        showAlert('Demo mode: Connected with test session', 'info');
+      }
       loadDashboardData();
+    }
+
+    // ===== BACKEND DATA FETCHING =====
+    function fetchBranchDetail(branchKey) {
+      const token = sessionStorage.getItem('adminToken');
+      return fetch(API_BASE_URL + '?action=getAdminSheetDetail&branch=' + branchKey + '&token=' + encodeURIComponent(token))
+        .then(r => r.json())
+        .catch(e => ({ error: 'Failed to fetch branch data' }));
+    }
+
+    function fetchAllExpenses() {
+      const token = sessionStorage.getItem('adminToken');
+      return fetch(API_BASE_URL + '?action=getAdminAllExpenses&token=' + encodeURIComponent(token))
+        .then(r => r.json())
+        .catch(e => ({ error: 'Failed to fetch expenses' }));
+    }
+
+    function fetchAllStudents() {
+      const token = sessionStorage.getItem('adminToken');
+      return fetch(API_BASE_URL + '?action=getAdminAllStudents&token=' + encodeURIComponent(token))
+        .then(r => r.json())
+        .catch(e => ({ error: 'Failed to fetch students' }));
     }
 
     // ===== SECTION NAVIGATION =====
@@ -755,17 +786,28 @@
 
     // ===== DATA LOADING =====
     function loadDashboardData() {
-      showAlert('Loading dashboard data (MOCK MODE)...', 'info');
+      const token = sessionStorage.getItem('adminToken');
+      showAlert('Loading dashboard data...', 'info');
 
-      // Using mock data for testing
-      setTimeout(function() {
-        const result = MOCK_DATA;
-        if (result.error) {
-          showAlert('Error: ' + result.message, 'error');
-          return;
-        }
+      // Try to fetch from backend API
+      fetch(API_BASE_URL + '?action=getBranchMetrics&token=' + encodeURIComponent(token))
+        .then(response => response.json())
+        .then(result => {
+          if (result.error) {
+            showAlert('Using fallback data (Backend unavailable)', 'info');
+            processDashboardData(MOCK_DATA.data);
+            return;
+          }
+          processDashboardData(result.data);
+        })
+        .catch(err => {
+          console.log('Backend API unavailable, using mock data');
+          showAlert('Using fallback data (API not deployed yet)', 'info');
+          processDashboardData(MOCK_DATA.data);
+        });
+    }
 
-        const data = result.data;
+    function processDashboardData(data) {
 
         // Update KPIs
         document.getElementById('totalRevenue').innerText = 'Rs. ' + formatCurrency(data.totalRevenue);
