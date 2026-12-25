@@ -2,16 +2,19 @@
 // BEERA INSTITUTE - MULTI-BRANCH ADMIN DASHBOARD
 // Backend Code for Google Apps Script
 // ==================================================
-// 3 Branches: Branch 1 (Team-based), Branch 2 & 3 (Flat staff)
+// 3 Branches:
+//   - Branch 1: Rawalpindi (3 Internal Teams)
+//   - Branch 2: Faisalabad (Flat Staff)
+//   - Branch 3: Gujranwala (Flat Staff)
 // Admin Dashboard: Centralized view + drill-down per branch
 // ==================================================
 
 // ========== CONFIGURATION ==========
 const BRANCH_CONFIG = {
   'branch-1': {
-    name: 'Beera Institute & Consultancy - Karachi',
-    sheetId: 'UPDATE_WITH_KARACHI_SHEET_ID',
-    email: 'beerainstitute.karachi@gmail.com',
+    name: 'Beera Institute & Consultancy - Rawalpindi',
+    sheetId: 'UPDATE_WITH_RAWALPINDI_SHEET_ID',
+    email: 'beerainstitute.rawalpindi@gmail.com',
     hasTeams: true,
     teams: ['Team 1', 'Team 2', 'Team 3']
   },
