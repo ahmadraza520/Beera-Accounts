@@ -13,7 +13,7 @@
 const BRANCH_CONFIG = {
   'branch-1': {
     name: 'Beera Institute & Consultancy - Rawalpindi',
-    sheetId: 'UPDATE_WITH_RAWALPINDI_SHEET_ID',
+    sheetId: '178wqwUwfFgpPxZ7SUZm0OxQfhvLBD-rXSNmbNOorOYk',
     email: 'beerainstitute.rawalpindi@gmail.com',
     hasTeams: true,
     teams: ['Team 1', 'Team 2', 'Team 3']
