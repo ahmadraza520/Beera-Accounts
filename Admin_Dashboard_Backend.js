@@ -24,7 +24,7 @@ const BRANCH_CONFIG = {
   },
   'branch-3': {
     name: 'Beera Institute & Consultancy - Gujranwala',
-    sheetId: 'UPDATE_WITH_GUJRANWALA_SHEET_ID',
+    sheetId: '1myJb69CAZoKYfBEcxjTZkzvuUpu862FVfp4Ej4p9UnM',
     email: 'beerainstitutegujranwala@gmail.com',
     hasTeams: false,
     teams: []
